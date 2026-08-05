@@ -17,7 +17,7 @@ export enum Message {
   CREATE_FAILED = "Create failed",
   UPDATE_FAILED = "Update failed",
   BLOCKED_USER = "You have been blocked , contavt admin", 
-  NO_MEMBER_NICK = "NO Member WITH THAT nickname",
+  NO_MEMBER_NICK = "NO Member with that nickname",
   NO_MEMBER_PASSWORD = "WRONG PASSWORD",
   NO_MEMBER_PHONE = "YOU ARE ALREADY USED NICK OR PHONE",
   NOT_AUTHENTICATION = "YOU ARE NOT AUTHENTICATE , PLEASE LOGIN FIRST!",

@@ -1,7 +1,11 @@
 import { Request, Response } from "express"
 import { T } from "../libs/types/common"
+import MemberService from "../models/Member.Service"
+import { LoginInput, MemberInput } from "../libs/types/member"
+import { MemberType } from "../libs/enums/member.enum"
 
 const libraryController : T= {}
+const memberService = new MemberService()
 
 libraryController.goHome=( req: Request, res: Response)=>{
     try{
@@ -24,13 +28,14 @@ libraryController.getLogin=(req: Request, res:Response)=>{
     }
 }
 
-libraryController.processLogin=(req: Request, res:Response)=>{
+libraryController.processLogin= async(req: Request, res:Response)=>{
     try{
-        res.send("DONE")
-        console.log("processLogin")
+        const input : LoginInput = req.body
+        const result = await memberService.processLogin(input)
+        res.send(result)
     }
     catch(error){
-        console.log("ERROT: processLogin")
+        console.log("ERROT: processLogin" , error)
         //res.redirect("admin/")
     }
 }
@@ -44,19 +49,25 @@ libraryController.getSignup= (req: Request, res:Response)=>{
         console.log("signup Page")
     }
     catch(error){
-        console.log("ERROT: getLogin page")
+        console.log("ERROT: getLogin page", error)
        // res.redirect("admin/")
     }
 }
 
 
-libraryController.processSignup=  (req: Request, res:Response)=> {
+libraryController.processSignup= async (req: Request, res:Response)=> {
     try{
         console.log("processSignup")
-        res.send("DONE")
+
+        const newMember : MemberInput = req.body
+        newMember.memberType = MemberType.LIBRARY
+
+        const result = await memberService.processSignup(newMember)
+        
+       res.send(result)
     }
     catch(error){
-        console.log("ERROR: processSignup")}
+        console.log("ERROR: processSignup" , error)}
 
 }
 
