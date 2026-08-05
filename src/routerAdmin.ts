@@ -11,7 +11,10 @@ routerAdmin.get("/", libraryController.goHome )
 routerAdmin.get("/login", libraryController.getLogin )
 
 
-routerAdmin.get("/signup", libraryController.getSignup)
+routerAdmin
+.get("/signup", libraryController.getSignup)
+.post('/signup', libraryController.processSignup)
+
 
 
 export default routerAdmin

@@ -34,6 +34,15 @@ libraryController.getSignup=(req: Request, res:Response)=>{
     }
 
 
+libraryController.processSignup=(req: Request, res:Response)=> {
+    try{}
+    catch(error){
+        console.log("ERROR: processSignup")
+    }
+
+}
+
+
 }
 
 
