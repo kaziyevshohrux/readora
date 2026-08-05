@@ -1,5 +1,6 @@
 import express from "express"
 import path from "path"
+import routerAdmin from "./routerAdmin";
 
 /** 1-ENTRENCE**/
 
@@ -21,3 +22,9 @@ app.set("view engine", "ejs")
 
 
 /**4-ROUTERS**/
+
+//app.use("/", router) //   SPA -> REACT
+app.use("/admin", routerAdmin)
+
+
+export default app
