@@ -28,21 +28,6 @@ libraryController.getLogin=(req: Request, res:Response)=>{
     }
 }
 
-libraryController.processLogin= async(req: Request, res:Response)=>{
-    try{
-        const input : LoginInput = req.body
-        const result = await memberService.processLogin(input)
-        res.send(result)
-    }
-    catch(error){
-        console.log("ERROT: processLogin" , error)
-        //res.redirect("admin/")
-    }
-}
-
-
-
-
 libraryController.getSignup= (req: Request, res:Response)=>{
     try{
         res.send("signup")
@@ -54,6 +39,19 @@ libraryController.getSignup= (req: Request, res:Response)=>{
     }
 }
 
+
+
+libraryController.processLogin= async(req: Request, res:Response)=>{
+    try{
+        const input : LoginInput = req.body
+        const result = await memberService.processLogin(input)
+        res.send(result)
+    }
+    catch(error){
+        console.log("ERROT: processLogin" , error)
+        //res.redirect("admin/")
+    }
+}
 
 libraryController.processSignup= async (req: Request, res:Response)=> {
     try{
@@ -69,6 +67,19 @@ libraryController.processSignup= async (req: Request, res:Response)=> {
     catch(error){
         console.log("ERROR: processSignup" , error)}
 
+}
+
+
+
+
+libraryController.logout = async (req: Request, res:Response)=> {
+    try{
+       // const 
+    }
+    catch(error){
+        console.log("ERROR: logout", error)
+
+    }
 }
 
 

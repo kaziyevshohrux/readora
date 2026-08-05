@@ -17,6 +17,9 @@ routerAdmin
 .get("/signup", libraryController.getSignup)
 .post("/signup", libraryController.processSignup)
 
+routerAdmin
+.post("/logout", libraryController.logout)
+
 
 
 export default routerAdmin

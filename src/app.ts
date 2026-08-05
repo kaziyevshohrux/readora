@@ -3,6 +3,7 @@ import path from "path"
 import routerAdmin from "./routerAdmin";
 import morgan from "morgan"
 import { MORGAN_FORMAT } from "./libs/config";
+import router from "./router"
 
 /** 1-ENTRENCE**/
 
@@ -26,7 +27,7 @@ app.set("view engine", "ejs")
 
 /**4-ROUTERS**/
 
-//app.use("/", router) //   SPA -> REACT
+app.use("/",  router) //   SPA -> REACT
 app.use("/admin", routerAdmin)
 
 
