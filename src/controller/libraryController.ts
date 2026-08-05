@@ -23,7 +23,22 @@ libraryController.getLogin=(req: Request, res:Response)=>{
         //res.redirect("admin/")
     }
 }
-libraryController.getSignup=(req: Request, res:Response)=>{
+
+libraryController.processLogin=(req: Request, res:Response)=>{
+    try{
+        res.send("DONE")
+        console.log("processLogin")
+    }
+    catch(error){
+        console.log("ERROT: processLogin")
+        //res.redirect("admin/")
+    }
+}
+
+
+
+
+libraryController.getSignup= (req: Request, res:Response)=>{
     try{
         res.send("signup")
         console.log("signup Page")
@@ -32,18 +47,19 @@ libraryController.getSignup=(req: Request, res:Response)=>{
         console.log("ERROT: getLogin page")
        // res.redirect("admin/")
     }
+}
 
 
-libraryController.processSignup=(req: Request, res:Response)=> {
-    try{}
-    catch(error){
-        console.log("ERROR: processSignup")
+libraryController.processSignup=  (req: Request, res:Response)=> {
+    try{
+        console.log("processSignup")
+        res.send("DONE")
     }
+    catch(error){
+        console.log("ERROR: processSignup")}
 
 }
 
-
-}
 
 
 export default libraryController

@@ -8,12 +8,14 @@ const routerAdmin = express.Router();
 routerAdmin.get("/", libraryController.goHome )
 
 
-routerAdmin.get("/login", libraryController.getLogin )
+routerAdmin
+.get("/login", libraryController.getLogin )
+.post("/login", libraryController.processLogin)
 
 
 routerAdmin
 .get("/signup", libraryController.getSignup)
-.post('/signup', libraryController.processSignup)
+.post("/signup", libraryController.processSignup)
 
 
 
