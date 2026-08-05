@@ -18,7 +18,7 @@ routerAdmin
 .post("/signup", libraryController.processSignup)
 
 routerAdmin
-.post("/logout", libraryController.logout)
+.get("/logout", libraryController.logout)
 
 
 

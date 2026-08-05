@@ -1,8 +1,10 @@
 import { Request, Response } from "express"
 import { T } from "../libs/types/common"
 import MemberService from "../models/Member.Service"
-import { LoginInput, MemberInput } from "../libs/types/member"
+import { AdminRequest, LoginInput, MemberInput } from "../libs/types/member"
 import { MemberType } from "../libs/enums/member.enum"
+import session from "express-session"
+import { Message } from "../libs/Errors"
 
 const libraryController : T= {}
 const memberService = new MemberService()
@@ -41,19 +43,22 @@ libraryController.getSignup= (req: Request, res:Response)=>{
 
 
 
-libraryController.processLogin= async(req: Request, res:Response)=>{
+libraryController.processLogin= async(req: AdminRequest, res:Response)=>{
     try{
         const input : LoginInput = req.body
         const result = await memberService.processLogin(input)
-        res.send(result)
-    }
-    catch(error){
-        console.log("ERROT: processLogin" , error)
-        //res.redirect("admin/")
-    }
-}
+        req.session.member = result ;
+        req.session.save(function(){
+        res.redirect("/admin/product/all")
+    })
+}catch(error) {
+        console.log('error processed login:', error)
+         const massage = error instanceof Error ? error.message : Message.SOMETHING_WENT_WRONG
+        res.send(`<script>alert("${massage}"); window.location.replace("/admin")</script>`)
+    }}
 
-libraryController.processSignup= async (req: Request, res:Response)=> {
+
+libraryController.processSignup= async (req: AdminRequest, res:Response)=> {
     try{
         console.log("processSignup")
 
@@ -61,11 +66,18 @@ libraryController.processSignup= async (req: Request, res:Response)=> {
         newMember.memberType = MemberType.LIBRARY
 
         const result = await memberService.processSignup(newMember)
+
+        req.session.member = result
+        req.session.save(function(){
+            res.redirect("/admin/product/all")
+        })
         
-       res.send(result)
     }
-    catch(error){
-        console.log("ERROR: processSignup" , error)}
+   catch (error) {
+        console.log('error processed login:', error)
+         const massage = error instanceof Error ? error.message : Message.SOMETHING_WENT_WRONG
+        res.send(`<script>alert("${massage}"); window.location.replace("/admin")</script>`)
+    }
 
 }
 
@@ -74,10 +86,14 @@ libraryController.processSignup= async (req: Request, res:Response)=> {
 
 libraryController.logout = async (req: Request, res:Response)=> {
     try{
-       // const 
+       console.log('logout')
+       req.session.destroy(function(){
+        res.redirect("/admin")
+       })
     }
     catch(error){
         console.log("ERROR: logout", error)
+        res.redirect("/admin")
 
     }
 }
