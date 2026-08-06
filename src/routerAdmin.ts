@@ -21,8 +21,8 @@ routerAdmin
 .get("/logout", libraryController.logout)
 
 routerAdmin
-.get("/user/all", libraryController.getUsers)
-.post("/user/edit", 
+.get("/user/all",libraryController.verifyRestaurant, libraryController.getUsers)
+.post("/user/edit", libraryController.verifyRestaurant,
     libraryController.updateChosenUser)
 
 

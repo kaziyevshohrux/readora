@@ -1,4 +1,4 @@
-import { Request, Response } from "express"
+import { NextFunction, Request, Response } from "express"
 import { T } from "../libs/types/common"
 import MemberService from "../models/Member.Service"
 import { AdminRequest, LoginInput, MemberInput } from "../libs/types/member"
@@ -124,5 +124,21 @@ libraryController.updateChosenUser = async (req: Request, res:Response)=> {
 
     }
 }
+
+libraryController.verifyRestaurant = (
+    req: AdminRequest, 
+    res: Response, 
+    next: NextFunction) => {
+
+        if (req.session?.member?.memberType === MemberType.LIBRARY) {
+            req.member = req.session.member
+            next()
+        } else {
+            let massage= Message.NOT_AUTHENTICATION
+            res.send(`<script> alert("${massage}"); window.location.replace('/admin/login')</script>`)
+
+        }
+    };
+
 
 export default libraryController
