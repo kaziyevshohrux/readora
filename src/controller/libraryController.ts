@@ -54,7 +54,7 @@ libraryController.processLogin= async(req: AdminRequest, res:Response)=>{
 }catch(error) {
         console.log('error processed login:', error)
          const massage = error instanceof Error ? error.message : Message.SOMETHING_WENT_WRONG
-        res.send(`<script>alert("${massage}"); window.location.replace("/admin")</script>`)
+        res.send(`<script>alert("${massage}"); window.location.replace("/admin/login")</script>`)
     }}
 
 
@@ -76,7 +76,7 @@ libraryController.processSignup= async (req: AdminRequest, res:Response)=> {
    catch (error) {
         console.log('error processed login:', error)
          const massage = error instanceof Error ? error.message : Message.SOMETHING_WENT_WRONG
-        res.send(`<script>alert("${massage}"); window.location.replace("/admin")</script>`)
+        res.send(`<script>alert("${massage}"); window.location.replace("/admin.signup")</script>`)
     }
 
 }
