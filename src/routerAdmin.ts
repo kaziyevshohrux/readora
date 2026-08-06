@@ -20,6 +20,10 @@ routerAdmin
 routerAdmin
 .get("/logout", libraryController.logout)
 
+routerAdmin
+.get("/user/all", libraryController.getUsers)
+.post("/user/edit", 
+    libraryController.updateChosenUser)
 
 
 export default routerAdmin

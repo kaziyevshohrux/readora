@@ -30,6 +30,17 @@ export interface Member{
     updatedAt: Date
 }
 
+export interface MemberUpdateInput{
+    _id : ObjectId
+    memberStatus?: MemberStatus
+    memberNick?: string
+    memberPassword?: string
+    memberPhone?: string
+    memberAddress?: string
+    memberDesc?: string
+    memberImage?: string
+}
+
 export interface MemberInput{
     memberNick: string
     memberPassword: string
