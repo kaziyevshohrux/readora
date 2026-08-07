@@ -27,6 +27,7 @@ routerAdmin
     libraryController.updateChosenUser)
 
 
+/*Author*/
 
 routerAdmin
 .post("/author/create", libraryController.verifyLibrary,
@@ -34,4 +35,8 @@ routerAdmin
 authorController.createNewAuthor
 )
 
-export default routerAdmin
+routerAdmin
+.get("/author/all", libraryController.verifyLibrary, authorController.getAuthors)
+.post("/author/edit", libraryController.verifyLibrary, authorController.updateChosenAuthor)
+
+export default routerAdmin 

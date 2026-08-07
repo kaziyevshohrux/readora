@@ -38,7 +38,36 @@ authorController.createNewAuthor = async (
     console.log("createNewAuthor: controller", err);
     res.json({ state: "fail", message: err });
   }
-};
+}
+
+authorController.getAuthors = async (req: Request, res:Response)=> {
+    try{
+        console.log("getAuthors")
+        const result = await authorService.getAuthors()
+        res.render("authors", {authors: result})
+    }
+    catch(error){
+        console.log("ERROR: getAuthors", error)
+        res.redirect("/admin/login")
+
+    }
+}
+
+
+
+authorController.updateChosenAuthor = async (req: Request, res:Response)=> {
+    try{
+       const result = await authorService.updateChosenUser(req.body)
+
+      res.status(HttpCode.OK).json({data: result})
+    }
+    catch(error){
+        console.log("ERROR: updateChosenAuthor", error)
+        if(error instanceof Errors) res.status((error.code)).json(error)
+            else res.status(Errors.standard.code).json(Errors.standard)
+
+    }
+}
 
 
 export default authorController
