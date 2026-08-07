@@ -1,6 +1,7 @@
 import express from "express";
 import libraryController from "./controller/libraryController";
-
+import makeUploader from "./libs/utils/uploader";
+import authorController from "./controller/authorController";
 
 const routerAdmin = express.Router();
 
@@ -15,15 +16,22 @@ routerAdmin
 
 routerAdmin
 .get("/signup", libraryController.getSignup)
-.post("/signup", libraryController.processSignup)
+.post("/signup",makeUploader('members').single('memberImage'), libraryController.processSignup)
 
 routerAdmin
 .get("/logout", libraryController.logout)
 
 routerAdmin
-.get("/user/all",libraryController.verifyRestaurant, libraryController.getUsers)
-.post("/user/edit", libraryController.verifyRestaurant,
+.get("/user/all",libraryController.verifyLibrary, libraryController.getUsers)
+.post("/user/edit", libraryController.verifyLibrary,
     libraryController.updateChosenUser)
 
+
+
+routerAdmin
+.post("/author/create", libraryController.verifyLibrary,
+    makeUploader("authors").single("authorImage"),
+authorController.createNewAuthor
+)
 
 export default routerAdmin

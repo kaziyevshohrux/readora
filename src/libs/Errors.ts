@@ -12,6 +12,7 @@ export enum HttpCode {
 }
 
 export enum Message {
+  library_already_exist = "LIBRARY ALREADY EXIST",
   SOMETHING_WENT_WRONG = "Something went wrong!",
   NO_DATA_FOUND = "No data is found",
   CREATE_FAILED = "Create failed",

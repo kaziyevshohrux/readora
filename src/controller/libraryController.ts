@@ -125,7 +125,7 @@ libraryController.updateChosenUser = async (req: Request, res:Response)=> {
     }
 }
 
-libraryController.verifyRestaurant = (
+libraryController.verifyLibrary = (
     req: AdminRequest, 
     res: Response, 
     next: NextFunction) => {

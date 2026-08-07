@@ -23,7 +23,7 @@ class MemberService {
 
         if (exist){
             throw new Errors(HttpCode.BAD_REQUEST,
-                Message.CREATE_FAILED
+                Message.library_already_exist
             )
         }
         const salt = await bcrypt.genSalt();
