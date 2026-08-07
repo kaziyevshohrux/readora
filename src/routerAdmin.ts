@@ -2,6 +2,7 @@ import express from "express";
 import libraryController from "./controller/libraryController";
 import makeUploader from "./libs/utils/uploader";
 import authorController from "./controller/authorController";
+import categoryController from "./controller/categoryController";
 
 const routerAdmin = express.Router();
 
@@ -38,5 +39,15 @@ authorController.createNewAuthor
 routerAdmin
 .get("/author/all", libraryController.verifyLibrary, authorController.getAuthors)
 .post("/author/edit", libraryController.verifyLibrary, authorController.updateChosenAuthor)
+
+
+
+/*categories*/
+
+routerAdmin
+.get("/category/all", libraryController.verifyLibrary, categoryController.getCategories)
+.post("/category/edit", libraryController.verifyLibrary, categoryController.updateChosenCategory)
+.post("/category/create", libraryController.verifyLibrary, categoryController.createNewCategory)
+.post("/category/delete", libraryController.verifyLibrary, categoryController.removeChosenCategory)
 
 export default routerAdmin 

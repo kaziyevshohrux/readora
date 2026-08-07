@@ -22,7 +22,8 @@ export enum Message {
   NO_MEMBER_PASSWORD = "WRONG PASSWORD",
   NO_MEMBER_PHONE = "YOU ARE ALREADY USED NICK OR PHONE",
   NOT_AUTHENTICATION = "YOU ARE NOT AUTHENTICATE , PLEASE LOGIN FIRST!",
-  TOKEN_CREATION_FAILED = "Token creation error"
+  TOKEN_CREATION_FAILED = "Token creation error",
+  REMOVE_FAILED = "removed failed"
 }
 
 class Errors extends Error {
