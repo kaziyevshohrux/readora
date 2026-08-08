@@ -1,8 +1,9 @@
 import express from "express";
 import libraryController from "./controller/libraryController";
-import makeUploader from "./libs/utils/uploader";
+import {makeImageUploader} from "./libs/utils/uploader";
 import authorController from "./controller/authorController";
 import categoryController from "./controller/categoryController";
+import bookController from "./controller/bookController";
 
 const routerAdmin = express.Router();
 
@@ -17,7 +18,7 @@ routerAdmin
 
 routerAdmin
 .get("/signup", libraryController.getSignup)
-.post("/signup",makeUploader('members').single('memberImage'), libraryController.processSignup)
+.post("/signup",makeImageUploader('members').single('memberImage'), libraryController.processSignup)
 
 routerAdmin
 .get("/logout", libraryController.logout)
@@ -32,7 +33,7 @@ routerAdmin
 
 routerAdmin
 .post("/author/create", libraryController.verifyLibrary,
-    makeUploader("authors").single("authorImage"),
+    makeImageUploader("authors").single("authorImage"),
 authorController.createNewAuthor
 )
 
@@ -49,5 +50,11 @@ routerAdmin
 .post("/category/edit", libraryController.verifyLibrary, categoryController.updateChosenCategory)
 .post("/category/create", libraryController.verifyLibrary, categoryController.createNewCategory)
 .post("/category/delete", libraryController.verifyLibrary, categoryController.removeChosenCategory)
+
+
+routerAdmin
+.get("/books/all", libraryController.verifyLibrary, bookController.getBooks)
+.post("/book/edit", libraryController.verifyLibrary, bookController.updateChosenBook)
+.post("/book/create", libraryController.verifyLibrary, bookController.createNewBook)
 
 export default routerAdmin 
