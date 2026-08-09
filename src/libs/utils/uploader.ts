@@ -72,35 +72,76 @@ export const makeAudioUploader = (address: string) =>
 
   /**boooook*/
 
-  const BOOK_UPLOAD_FIELDS: Record<string, { mimeTypes: string[]; folder: string }> = {
-  bookCoverImage: { mimeTypes: IMAGE_MIME_TYPES, folder: "books/covers" },
-  bookFile: { mimeTypes: EBOOK_MIME_TYPES, folder: "books/files" },
-  bookAudio: { mimeTypes: AUDIO_MIME_TYPES, folder: "books/audio" },
+ const BOOK_UPLOAD_FIELDS: Record<
+    string,
+    { mimeTypes: string[]; folder: string }
+> = {
+  bookCoverImage: {
+        mimeTypes: IMAGE_MIME_TYPES,
+        folder: "books/covers",
+    },
+    bookImages: {
+        mimeTypes: IMAGE_MIME_TYPES,
+        folder: "books/images",
+    },
+
+    bookFile: {
+        mimeTypes: EBOOK_MIME_TYPES,
+        folder: "books/files",
+    },
+
+    bookAudio: {
+        mimeTypes: AUDIO_MIME_TYPES,
+        folder: "books/audio",
+    },
 };
 
 export const makeBookUploader = () => {
-  const storage = multer.diskStorage({
-    destination: (req, file, cb) => {
-      const config = BOOK_UPLOAD_FIELDS[file.fieldname];
-      const dir = `./uploads/${config?.folder ?? "books/other"}`;
-      fs.mkdirSync(dir, { recursive: true });
-      cb(null, dir);
-    },
-    filename: (req, file, cb) => {
-      cb(null, v4() + path.parse(file.originalname).ext);
-    },
-  });
+    const storage = multer.diskStorage({
+        destination: (req, file, cb) => {
+            const config = BOOK_UPLOAD_FIELDS[file.fieldname];
 
-  return multer({
-    storage,
-    limits: { fileSize: 700 * 1024 * 1024 }, // eng katta ehtimoldagi fayl (audio)ga moslashtirilgan
-    fileFilter: (req, file, cb) => {
-      const config = BOOK_UPLOAD_FIELDS[file.fieldname];
-      if (!config) return cb(new Error(`Kutilmagan maydon: ${file.fieldname}`));
-      if (!config.mimeTypes.includes(file.mimetype)) {
-        return cb(new Error(`${file.fieldname} uchun noto'g'ri fayl turi`));
-      }
-      cb(null, true);
-    },
-  });
+            const dir = `./uploads/${
+                config?.folder ?? "books/other"
+            }`;
+
+            fs.mkdirSync(dir, { recursive: true });
+
+            cb(null, dir);
+        },
+
+        filename: (req, file, cb) => {
+            const extension = path.parse(file.originalname).ext;
+
+            cb(null, v4() + extension);
+        },
+    });
+
+    return multer({
+        storage,
+
+        limits: {
+            fileSize: 700 * 1024 * 1024,
+        },
+
+        fileFilter: (req, file, cb) => {
+            const config = BOOK_UPLOAD_FIELDS[file.fieldname];
+
+            if (!config) {
+                return cb(
+                    new Error(`Kutilmagan maydon: ${file.fieldname}`)
+                );
+            }
+
+            if (!config.mimeTypes.includes(file.mimetype)) {
+                return cb(
+                    new Error(
+                        `${file.fieldname} uchun noto'g'ri fayl turi`
+                    )
+                );
+            }
+
+            cb(null, true);
+        },
+    });
 };

@@ -29,7 +29,8 @@ export interface Book {
 
   bookPages?: number;
 
-  bookCoverImage?: string[];
+  bookCoverImage: string;
+bookImages: string[];
 
   bookFile?: string;
 
@@ -97,7 +98,8 @@ export interface BookUpdateInput {
 
   bookPages?: number;
 
-  bookCoverImage?: string[];
+bookCoverImage: string;
+bookImages: string[];
 
   bookFile?: string;
 
@@ -129,7 +131,8 @@ export interface BookInput {
 
   bookPages?: number;
 
-  bookCoverImage?: string[];
+bookCoverImage: string;
+bookImages: string[];
 
   bookFile?: string;
 

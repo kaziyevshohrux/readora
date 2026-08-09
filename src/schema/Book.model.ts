@@ -42,6 +42,7 @@ const bookSchema = new Schema(
     bookDescription: {
       type: String,
       default: "",
+      required: true
     },
 
     bookAuthor: {
@@ -77,8 +78,12 @@ const bookSchema = new Schema(
     },
 
     bookCoverImage: {
-  type: [String],
+  type: String,
   default: [],
+},
+bookImages:{
+  type: [String],
+  default: []
 },
 
     bookFile: {
@@ -122,6 +127,11 @@ const bookSchema = new Schema(
       type: Number,
       default: 0,
     },
+
+    bookLeftCount:{
+      type: Number,
+      default: 0,
+      required: true,   }
   },
   { timestamps: true }
 );

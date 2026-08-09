@@ -1,6 +1,6 @@
 import express from "express";
 import libraryController from "./controller/libraryController";
-import {makeImageUploader} from "./libs/utils/uploader";
+import {makeBookUploader, makeImageUploader} from "./libs/utils/uploader";
 import authorController from "./controller/authorController";
 import categoryController from "./controller/categoryController";
 import bookController from "./controller/bookController";
@@ -21,7 +21,7 @@ routerAdmin
 .post("/signup",makeImageUploader('members').single('memberImage'), libraryController.processSignup)
 
 routerAdmin
-.get("/logout", libraryController.logout)
+.post("/logout", libraryController.logout)
 
 routerAdmin
 .get("/user/all",libraryController.verifyLibrary, libraryController.getUsers)
@@ -55,6 +55,15 @@ routerAdmin
 routerAdmin
 .get("/books/all", libraryController.verifyLibrary, bookController.getBooks)
 .post("/book/edit", libraryController.verifyLibrary, bookController.updateChosenBook)
-.post("/book/create", libraryController.verifyLibrary, bookController.createNewBook)
 
+.post(
+    "/book/create",
+    libraryController.verifyLibrary,makeBookUploader().fields([
+        { name: "bookCoverImage", maxCount: 1 },
+        { name: "bookImages", maxCount: 5 },
+        { name: "bookFile", maxCount: 1 },
+        { name: "bookAudio", maxCount: 1 },
+    ]),
+    bookController.createNewBook
+)
 export default routerAdmin 
