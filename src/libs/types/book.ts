@@ -98,8 +98,8 @@ export interface BookUpdateInput {
 
   bookPages?: number;
 
-bookCoverImage: string;
-bookImages: string[];
+bookCoverImage?: string;
+bookImages?: string[];
 
   bookFile?: string;
 

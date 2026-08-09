@@ -12,15 +12,16 @@ import { BookInput } from "../libs/types/book"
 const bookController : T = {}
 const bookService = new BookService()
 
-bookController.getBooks = async (req: Request, res:Response)=> {
+bookController.getAllBooks = async (req: Request, res:Response)=> {
     try{
-        console.log("getBooks")
-        
-        res.render("books")
+        console.log("getAllBooks")
+        const result = await bookService.getAllBooks()
+        res.render("books", {books: result})
     }
     catch(error){
         console.log("ERROR: getBooks", error)
-        res.redirect("/admin/login")
+        if (error instanceof Errors) res.status(error.code).json(error);
+    else res.status(Errors.standard.code).json(Errors.standard);
 
     }
 }
@@ -28,7 +29,12 @@ bookController.getBooks = async (req: Request, res:Response)=> {
 bookController.updateChosenBook = async (req: Request, res:Response)=> {
     try{
         console.log("updateChosenBook")
-        res.render("books")
+        const id = req.params.id
+
+        const result = await bookService.updateChosenBook(id, req.body)
+
+        res.status(HttpCode.OK).json({data: result})
+
     }
     catch(error){
         console.log("ERROR: updateChosenBook", error)

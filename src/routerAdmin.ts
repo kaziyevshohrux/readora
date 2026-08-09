@@ -53,8 +53,8 @@ routerAdmin
 
 
 routerAdmin
-.get("/books/all", libraryController.verifyLibrary, bookController.getBooks)
-.post("/book/edit", libraryController.verifyLibrary, bookController.updateChosenBook)
+.get("/books/all", libraryController.verifyLibrary, bookController.getAllBooks)
+.post("/book/edit/:id", libraryController.verifyLibrary, bookController.updateChosenBook)
 
 .post(
     "/book/create",
